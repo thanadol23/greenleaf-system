@@ -1,0 +1,20 @@
+INSERT INTO products(id,name,price,category,description,image) VALUES
+('001','กาแฟเย็น',30,'น้ำ','กาแฟเย็น','/assets/iced-coffee.webp'),
+('002','ข้าวกะเพราหมูไข่ดาว',60,'ของคาว','ข้าวกะเพราหมูไข่ดาว','/assets/basil-pork-egg.webp'),
+('003','มะนาวโซดา',30,'น้ำ','มะนาวโซดา','/assets/lime-soda.webp'),
+('004','บัวลอย',35,'ของหวาน','บัวลอย','/assets/bua-loy.webp'),
+('005','มะม่วงปั่น',45,'น้ำ','มะม่วงปั่น','/assets/mango-smoothie.webp'),
+('006','มัทฉะลาเต้',50,'น้ำ','มัทฉะลาเต้','/assets/matcha-latte.webp'),
+('007','สตรอว์เบอร์รีโซดา',40,'น้ำ','สตรอว์เบอร์รีโซดา','/assets/strawberry-soda.webp'),
+('008','ชาไทย',35,'น้ำ','ชาไทย','/assets/thai-tea.webp'),
+('009','ข้าวมันไก่',55,'ของคาว','ข้าวมันไก่','/assets/chicken-rice.webp'),
+('010','แกงเขียวหวาน',65,'ของคาว','แกงเขียวหวาน','/assets/green-curry.webp'),
+('011','ข้าวแกงหมู',60,'ของคาว','ข้าวแกงหมู','/assets/pork-curry-rice.webp'),
+('012','ข้าวผัดกุ้ง',70,'ของคาว','ข้าวผัดกุ้ง','/assets/shrimp-fried-rice.webp'),
+('013','ผัดไทยกุ้ง',70,'ของคาว','ผัดไทยกุ้ง','/assets/shrimp-pad-thai.webp'),
+('014','คาราเมลพุดดิ้ง',45,'ของหวาน','คาราเมลพุดดิ้ง','/assets/caramel-pudding.webp'),
+('015','เค้กช็อกโกแลต',65,'ของหวาน','เค้กช็อกโกแลต','/assets/chocolate-cake.webp'),
+('016','ข้าวเหนียวมะม่วง',60,'ของหวาน','ข้าวเหนียวมะม่วง','/assets/mango-sticky-rice.webp'),
+('017','เค้กสตรอว์เบอร์รี',65,'ของหวาน','เค้กสตรอว์เบอร์รี','/assets/strawberry-cake.webp'),
+('018','ไอศกรีมวานิลลา',40,'ของหวาน','ไอศกรีมวานิลลา','/assets/vanilla-ice-cream.webp') ON CONFLICT(id) DO NOTHING;
+UPDATE products SET image=CASE id WHEN '001' THEN '/assets/iced-coffee.webp' WHEN '002' THEN '/assets/basil-pork-egg.webp' WHEN '003' THEN '/assets/lime-soda.webp' WHEN '004' THEN '/assets/bua-loy.webp' WHEN '005' THEN '/assets/mango-smoothie.webp' WHEN '006' THEN '/assets/matcha-latte.webp' WHEN '007' THEN '/assets/strawberry-soda.webp' WHEN '008' THEN '/assets/thai-tea.webp' WHEN '009' THEN '/assets/chicken-rice.webp' WHEN '010' THEN '/assets/green-curry.webp' WHEN '011' THEN '/assets/pork-curry-rice.webp' WHEN '012' THEN '/assets/shrimp-fried-rice.webp' WHEN '013' THEN '/assets/shrimp-pad-thai.webp' WHEN '014' THEN '/assets/caramel-pudding.webp' WHEN '015' THEN '/assets/chocolate-cake.webp' WHEN '016' THEN '/assets/mango-sticky-rice.webp' WHEN '017' THEN '/assets/strawberry-cake.webp' WHEN '018' THEN '/assets/vanilla-ice-cream.webp' END WHERE image IS NULL AND id IN ('001','002','003','004','005','006','007','008','009','010','011','012','013','014','015','016','017','018');
