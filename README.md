@@ -45,3 +45,22 @@ The original Thai-language user manual documents the application screens and wor
 ## Academic Context
 
 Developed as a team project for the Web Technology and Web Services course at Kasetsart University, Sriracha Campus.
+
+## Reconstructed source code
+
+This implementation was generated with AI assistance from the original 15-page academic user manual, not recovered from the original team source code. The database schema, API, security controls and Docker setup are newly designed. Sample menu data and emoji placeholders replace unavailable original assets. The original team project and this reconstruction should be distinguished in internship applications.
+
+### Run locally (Windows PowerShell, Docker Desktop)
+
+```powershell
+Copy-Item .env.example .env
+notepad .env
+# Set a unique database password, JWT secret (32+ random characters), and admin password (12+ characters).
+docker compose up --build
+```
+
+Open http://localhost:8080. Sign in using the admin email and password you configured, or register a member account. The database and uploaded images persist in Docker volumes. No real payments are processed.
+
+### Verification status
+
+Source code is an initial reconstruction; Docker build and end-to-end flows have not yet been executed. Review and test before publishing or deploying. Runtime-compiled Vue templates require an adjusted CSP; see server configuration. Local demo only, not production-ready.
