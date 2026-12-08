@@ -14,7 +14,10 @@ GREENLEAF is an academic online restaurant application for browsing and ordering
 | --- | --- |
 | Frontend | Vue 3 (Composition API) |
 | Backend | Node.js, Express |
-| Database | PostgreSQL |
+| Database | PostgreSQL 16 |
+| Runtime | Node.js 22 |
+| Containerization | Docker, Docker Compose |
+| Authentication (reconstruction) | JWT, bcrypt |
 
 ## Key Features
 
@@ -86,6 +89,69 @@ Screenshots of the AI-assisted reconstruction running locally, not the original 
 | ![Login](login.webp) | ![Member management](admin-members.webp) |
 | **Add product** | **Edit product** |
 | ![Add product](admin-add-product.webp) | ![Edit product](admin-edit-product.webp) |
+
+## Reconstruction Architecture
+
+```mermaid
+flowchart LR
+    A[Browser / Vue 3] -->|HTTP REST API| B[Express / Node.js]
+    B -->|Parameterized SQL| C[(PostgreSQL 16)]
+    B --> D[Uploaded images volume]
+```
+
+Docker Compose runs the application and database as separate services. The application is exposed on localhost port 8080; the database is not published to the host. The Dockerfile builds the frontend and runs the application as a non-root user.
+
+## Database Design (Reconstruction)
+
+| Table | Purpose |
+| --- | --- |
+| users | Accounts, password hashes and roles |
+| products | Menu items, categories, prices and images |
+| orders | Customer orders and order status |
+| items | Order line items, quantities and prices |
+
+See [SQL schema](database/schema.sql). Foreign keys link users to orders and orders to products through items. A partial unique index limits each user to one pending cart.
+
+## Security Controls in the Reconstruction
+
+The following controls are present in the reconstructed backend source; they are not claims about the original team implementation or evidence of a completed security audit.
+
+- bcrypt password hashing and one-hour signed JWTs.
+- Server-side authentication, administrator authorization and order ownership checks.
+- Parameterized SQL queries and Zod input validation.
+- Rate limiting on login and registration.
+- Image upload size limits, file signature checks and randomized filenames.
+- Helmet security headers, with an unsafe-eval CSP exception for runtime Vue templates.
+- Environment-based secrets, ignored local .env file and localhost-only application binding.
+
+Further work: remove the CSP exception, review dependency vulnerabilities, test authorization boundaries and configure HTTPS before any public deployment.
+
+## Testing Checklist
+
+| Scenario | Status |
+| --- | --- |
+| Docker application and database startup | Demonstrated locally |
+| Admin login, catalog and order history screens | Demonstrated locally |
+| Product and member administration screens | Demonstrated locally |
+| Member registration and complete order lifecycle | Further verification required |
+| Unauthorized access and cross-account order access | Further verification required |
+| Invalid input, upload rejection and rate limiting | Further verification required |
+
+## Learning Outcomes
+
+- Understanding frontend, backend and relational database integration through a restaurant ordering workflow.
+- Modeling account roles, products, orders and order items.
+- Exploring local containerized deployment and environment configuration through the AI-assisted reconstruction.
+- Reviewing how authentication, authorization and input validation relate to web application security.
+
+## Project Structure (Reconstruction)
+
+- [frontend/](frontend/) — Vue interface
+- [backend/](backend/) — Express API
+- [database/](database/) — SQL schema and demo menu
+- [Dockerfile](Dockerfile) — application image build
+- [docker-compose.yml](docker-compose.yml) — local application and database services
+- [.gitignore](.gitignore) — local secret and generated-file exclusions
 
 ## Original academic documentation
 
