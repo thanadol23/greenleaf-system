@@ -133,9 +133,10 @@ Further work: remove the CSP exception, monitor dependency vulnerabilities, test
 | Docker application and database startup | Demonstrated locally |
 | Admin login, catalog and order history screens | Demonstrated locally |
 | Product and member administration screens | Demonstrated locally |
-| Member registration and complete order lifecycle | Further verification required |
+| Member registration and order confirmation/history | Passed (user-reported local test) |
 | Unauthorized access and cross-account order access | Further verification required |
-| Invalid input, upload rejection and rate limiting | Further verification required |
+| Invalid email, short password and negative price | Passed (user-reported local test) |
+| Upload rejection and rate limiting | Further verification required |
 
 ## Learning Outcomes
 
@@ -165,4 +166,4 @@ Further work: remove the CSP exception, monitor dependency vulnerabilities, test
 
 ## Dependency audit (8 December 2026)
 
-The local Docker backend initially reported one high-severity Zod vulnerability. Zod was upgraded from 3.25.76 to 4.6.7, the application image was rebuilt, and `docker compose exec app npm audit` reported `found 0 vulnerabilities` on the user's machine. The backend manifest and lockfile from that run are committed. This is a point-in-time backend dependency audit, not a full application security assessment. Post-upgrade functional regression tests and frontend dependency audit remain to be verified.
+The local Docker backend initially reported one high-severity Zod vulnerability. Zod was upgraded from 3.25.76 to 4.6.7, the application image was rebuilt, and `docker compose exec app npm audit` reported `found 0 vulnerabilities` on the user's machine. The backend manifest and lockfile from that run are committed. This is a point-in-time backend dependency audit, not a full application security assessment. The frontend `npm audit` also reported zero vulnerabilities. After the upgrade, the user reported passing all 18 manual functional checks: 8 member workflows, 7 administrator workflows and 3 invalid-input checks. These results were user-reported, not independently verified; they do not constitute a comprehensive security assessment.
