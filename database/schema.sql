@@ -3,4 +3,3 @@ CREATE TABLE products(id text PRIMARY KEY,name text NOT NULL,price numeric(10,2)
 CREATE TABLE orders(id serial PRIMARY KEY,user_id integer NOT NULL REFERENCES users(id),created_at timestamptz DEFAULT now(),status text NOT NULL DEFAULT 'pending' CHECK(status IN ('pending','confirmed','cancelled')));
 CREATE UNIQUE INDEX one_cart ON orders(user_id) WHERE status='pending';
 CREATE TABLE items(order_id integer REFERENCES orders(id),product_id text REFERENCES products(id),quantity integer NOT NULL CHECK(quantity BETWEEN 1 AND 99),price numeric(10,2) NOT NULL,PRIMARY KEY(order_id,product_id));
-INSERT INTO products(id,name,price,category,description) VALUES ('001','กาแฟเย็น',30,'น้ำ','กาแฟเย็น'),('002','ข้าวกะเพราไข่ดาว',60,'ของคาว','อาหารจานหลัก'),('003','น้ำมะนาว',30,'น้ำ','เครื่องดื่ม'),('004','บัวลอย',35,'ของหวาน','ขนมหวาน');
