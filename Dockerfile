@@ -8,8 +8,8 @@ COPY *.webp ./public/assets/
 RUN npm run build
 FROM node:22-alpine
 WORKDIR /app
-COPY backend/package.json .
-RUN npm install --omit=dev
+COPY backend/package.json backend/package-lock.json ./
+RUN npm ci --omit=dev
 COPY backend/server.mjs .
 COPY database/demo-menu.sql .
 COPY --from=build /src/dist ./public
