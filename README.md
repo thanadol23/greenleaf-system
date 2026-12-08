@@ -48,7 +48,7 @@ Developed as a team project for the Web Technology and Web Services course at Ka
 
 ## Reconstructed source code
 
-This implementation was generated with AI assistance from the original 15-page academic user manual, not recovered from the original team source code. The database schema, API, security controls and Docker setup are newly designed. Sample menu data and emoji placeholders replace unavailable original assets. The original team project and this reconstruction should be distinguished in internship applications.
+This implementation was generated with AI assistance from the original 15-page academic user manual, not recovered from the original team source code. The database schema, API, security controls and Docker setup are newly designed. Sample menu data and newly generated artwork replace unavailable original assets. The original team project and this reconstruction should be distinguished in internship applications.
 
 ### Run locally (Windows PowerShell, Docker Desktop)
 
@@ -63,8 +63,29 @@ Open http://localhost:8080. Sign in using the admin email and password you confi
 
 ### Verification status
 
-Source code is an initial reconstruction; Docker build and end-to-end flows have not yet been executed. Review and test before publishing or deploying. Runtime-compiled Vue templates require an adjusted CSP; see server configuration. Local demo only, not production-ready.
+The reconstruction has been built and started locally with Docker, and the user has demonstrated login, product browsing, order history and administrative screens. Comprehensive end-to-end and security testing has not been independently verified. Review and test before publishing or deploying. Runtime-compiled Vue templates require an adjusted CSP; see server configuration. Local demo only, not production-ready.
 
+
+
+## Application Screenshots
+
+Screenshots of the AI-assisted reconstruction running locally, not the original team implementation.
+
+### Customer interface
+
+| Home page | Product catalog |
+| --- | --- |
+| ![Home page](homepage.webp) | ![Product catalog](products.webp) |
+| **Product details** | **Order history** |
+| ![Product details](product-details.webp) | ![Order history](order-history.webp) |
+
+### Authentication and administration
+
+| Login | Member management |
+| --- | --- |
+| ![Login](login.webp) | ![Member management](admin-members.webp) |
+| **Add product** | **Edit product** |
+| ![Add product](admin-add-product.webp) | ![Edit product](admin-edit-product.webp) |
 
 ## Original academic documentation
 
