@@ -124,7 +124,7 @@ The following controls are present in the reconstructed backend source; they are
 - Helmet security headers, with an unsafe-eval CSP exception for runtime Vue templates.
 - Environment-based secrets, ignored local .env file and localhost-only application binding.
 
-Further work: remove the CSP exception, review dependency vulnerabilities, test authorization boundaries and configure HTTPS before any public deployment.
+Further work: remove the CSP exception, monitor dependency vulnerabilities, test authorization boundaries and configure HTTPS before any public deployment.
 
 ## Testing Checklist
 
@@ -162,3 +162,7 @@ Further work: remove the CSP exception, review dependency vulnerabilities, test 
 - [Docker troubleshooting](docs/TROUBLESHOOTING.md)
 - [Functional and security test plan](docs/TESTING.md)
 - [Security policy and limitations](SECURITY.md)
+
+## Dependency audit (8 December 2026)
+
+The local Docker backend initially reported one high-severity Zod vulnerability. Zod was upgraded from 3.25.76 to 4.6.7, the application image was rebuilt, and `docker compose exec app npm audit` reported `found 0 vulnerabilities` on the user's machine. The backend manifest and lockfile from that run are committed. This is a point-in-time backend dependency audit, not a full application security assessment. Post-upgrade functional regression tests and frontend dependency audit remain to be verified.
